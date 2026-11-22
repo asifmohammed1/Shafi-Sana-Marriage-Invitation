@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   BedDouble,
@@ -13,6 +13,7 @@ import {
 import { INVITATION_DATA, getCalendarParts } from './data/invitationData';
 import { useAmbientAudio } from './components/AmbientAudio';
 import { EnvelopeUnboxing } from './components/EnvelopeUnboxing';
+import { FallingRosePetals } from './components/FallingRosePetals';
 import { HeartScratchCard } from './components/HeartScratchCard';
 import { WeddingTimeline } from './components/WeddingTimeline';
 import { RsvpSection } from './components/RsvpSection';
@@ -45,6 +46,24 @@ export default function App() {
     useMusic: true,
     isOpen: isOpened,
   });
+
+  useEffect(() => {
+    const createHeart = (e: PointerEvent) => {
+      const heart = document.createElement('div');
+      heart.className = 'click-heart';
+      heart.style.left = `${e.clientX}px`;
+      heart.style.top = `${e.clientY}px`;
+      document.body.appendChild(heart);
+      window.setTimeout(() => {
+        heart.remove();
+      }, 1000);
+    };
+
+    document.addEventListener('pointerdown', createHeart, { passive: true });
+    return () => {
+      document.removeEventListener('pointerdown', createHeart);
+    };
+  }, []);
 
   const calendarParts = getCalendarParts(data.eventDate);
   const firstPerson = data.swapNames ? data.brideName : data.groomName;
@@ -141,6 +160,8 @@ export default function App() {
               preload="auto"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
+
+            <FallingRosePetals />
 
             <motion.div
               initial={{ opacity: 0, y: 30 }}

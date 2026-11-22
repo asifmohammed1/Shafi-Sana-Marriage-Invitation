@@ -70,8 +70,100 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scratch-shine,
-  .animate-gentle-float {
+  .animate-gentle-float,
+  .rose-petal-fall,
+  .rose-petal-sway {
     animation: none;
+  }
+}
+
+.rose-petal-fall {
+  position: absolute;
+  top: -32px;
+  will-change: transform, opacity;
+  animation-name: rosePetalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.rose-petal-sway {
+  will-change: transform;
+  animation-name: rosePetalSway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes rosePetalFall {
+  0% {
+    transform: translate3d(0, -5%, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 920px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes rosePetalSway {
+  0% {
+    transform: translate3d(calc(var(--sway-x, 20px) * -0.6), 0, 0) rotate(-35deg) rotateX(0deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--sway-x, 20px) * 0.5), 0, 0) rotate(25deg) rotateX(55deg);
+  }
+  100% {
+    transform: translate3d(var(--sway-x, 20px), 0, 0) rotate(70deg) rotateX(120deg);
+  }
+}
+
+.click-heart {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  background-color: #f497b6;
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 9999;
+  animation: floatHeart 1s ease-out forwards;
+}
+
+.click-heart::before,
+.click-heart::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #f497b6;
+  border-radius: 50%;
+}
+
+.click-heart::before {
+  top: -6px;
+  left: 0;
+}
+
+.click-heart::after {
+  left: -6px;
+  top: 0;
+}
+
+@keyframes floatHeart {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px) scale(1.5) rotate(45deg);
   }
 }
 
