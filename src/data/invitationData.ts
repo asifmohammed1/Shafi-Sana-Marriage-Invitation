@@ -10,6 +10,7 @@ export interface TimelineItem {
   date?: string;
   time: string;
   event: string;
+  subtitle?: string;
 }
 
 export interface InvitationConfig {
@@ -84,7 +85,7 @@ export const INVITATION_DATA: InvitationConfig = {
   eventDate: '2027-01-03',
   eventTime: '11:30 AM',
   venueName: 'Laxmi Bavani Gardens',
-  venueAddress: 'Burudagudem',
+  venueAddress: 'Mandamarri',
   venueCoords: '18.9846095,79.4598985',
   primaryMapTitle: 'Nikah',
   googleMapLink: 'https://maps.app.goo.gl/8nicsJzbCn4Mm4HG8',
@@ -114,8 +115,8 @@ export const INVITATION_DATA: InvitationConfig = {
   programTimeline: [
     { date: '2nd Jan', time: '07:00 PM', event: 'Manjha' },
     { date: '2nd Jan', time: '09:00 PM', event: 'Mehendi' },
-    { date: '3rd Jan', time: '11:30 AM', event: 'Nikah' },
-    { date: '4th Jan', time: '08:00 PM', event: 'Valima' },
+    { date: '3rd Jan', time: '11:30 AM', event: 'Nikah', subtitle: 'Followed by Lunch' },
+    { date: '4th Jan', time: '08:00 PM', event: 'Valima', subtitle: 'Followed by Dinner' },
   ],
   dressCode:
     'Formal / Traditional attire is encouraged. Ladies are invited to wear pastels or earth tones.',

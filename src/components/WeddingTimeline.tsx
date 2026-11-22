@@ -93,6 +93,11 @@ export const WeddingTimeline: React.FC<WeddingTimelineProps> = ({
                     <div className="font-sans text-[16px] md:text-[17px] font-semibold text-[#806b43] tracking-wide -mt-1">
                       {item.event}
                     </div>
+                    {item.subtitle && (
+                      <div className="font-sans text-[11px] md:text-[12px] italic text-[#806b43]/75 mt-0.5">
+                        {item.subtitle}
+                      </div>
+                    )}
                   </>
                 )}
               </motion.div>
@@ -118,6 +123,11 @@ export const WeddingTimeline: React.FC<WeddingTimelineProps> = ({
                     <div className="font-sans text-[16px] md:text-[17px] font-semibold text-[#806b43] tracking-wide -mt-1">
                       {item.event}
                     </div>
+                    {item.subtitle && (
+                      <div className="font-sans text-[11px] md:text-[12px] italic text-[#806b43]/75 mt-0.5">
+                        {item.subtitle}
+                      </div>
+                    )}
                   </>
                 ) : (
                   <img

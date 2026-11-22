@@ -393,6 +393,14 @@ export default function App() {
                   <p className="font-sans text-[10.5px] sm:text-[11.5px] text-[#806b43] leading-relaxed max-w-[95%] opacity-90 whitespace-pre-line">
                     {data.inviteParagraph}
                   </p>
+                  <img
+                    src={data.assets.divider}
+                    alt="divider"
+                    className="w-[45px] h-auto object-contain opacity-70 my-2"
+                  />
+                  <p className="gld-cinzel italic text-[9px] sm:text-[10px] text-[#806b43]/90 leading-relaxed max-w-[92%] tracking-wide">
+                    “Barakallahu laka, wa baraka &apos;alayka, wa jama&apos;a baynakuma fi khayr”
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -462,6 +470,9 @@ export default function App() {
                 <p className="font-sans text-xs md:text-sm text-[#806b43]/80 tracking-wide">
                   Sunday, 03 Jan 2027 · {data.eventTime}
                 </p>
+                <p className="gld-cinzel text-[11px] uppercase tracking-[0.18em] text-[#806b43]/85 font-semibold mt-1">
+                  Followed by Lunch
+                </p>
               </div>
 
               <div className="w-full max-w-[90%] md:max-w-md relative mb-12">
@@ -530,6 +541,9 @@ export default function App() {
                   </p>
                   <p className="font-sans text-xs md:text-sm text-[#806b43]/80 tracking-wide">
                     Monday, 04 Jan 2027 · {data.secondaryEventTime}
+                  </p>
+                  <p className="gld-cinzel text-[11px] uppercase tracking-[0.18em] text-[#806b43]/85 font-semibold mt-1">
+                    Followed by Dinner
                   </p>
                 </div>
 

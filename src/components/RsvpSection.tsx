@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, Check, ChevronDown, ChevronUp, Heart, MapPin, Users } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Calendar, Check, Heart, MapPin } from 'lucide-react';
 import { INVITATION_DATA, formatDisplayDate, type PreWeddingEvent } from '../data/invitationData';
 
 interface RsvpRecord {
@@ -53,7 +53,6 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [submittedRecord, setSubmittedRecord] = useState<RsvpRecord | null>(null);
   const [savedRsvps, setSavedRsvps] = useState<RsvpRecord[]>([]);
-  const [showGuestList, setShowGuestList] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -474,64 +473,6 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
             {submitting ? 'Sending...' : 'Send RSVP'}
           </button>
         </form>
-      )}
-
-      {/* Guest Responses Drawer */}
-      {savedRsvps.length > 0 && (
-        <div className="w-full mt-8 pt-6 border-t border-[#806b43]/20">
-          <button
-            type="button"
-            onClick={() => setShowGuestList((prev) => !prev)}
-            className="w-full flex items-center justify-between text-xs gld-cinzel uppercase tracking-[0.16em] text-[#806b43]/85 hover:text-[#806b43] py-2 cursor-pointer"
-          >
-            <span className="flex items-center gap-2">
-              <Users className="w-3.5 h-3.5" />
-              <span>Guest Responses ({savedRsvps.length})</span>
-            </span>
-            {showGuestList ? (
-              <ChevronUp className="w-4 h-4" />
-            ) : (
-              <ChevronDown className="w-4 h-4" />
-            )}
-          </button>
-
-          <AnimatePresence>
-            {showGuestList && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
-              >
-                <div className="space-y-2.5 pt-3">
-                  {savedRsvps.map((item) => (
-                    <div
-                      key={item.id}
-                      className="p-3 rounded-xl border border-[#806b43]/20 bg-[#F9F0E0] text-left text-xs text-[#806b43]"
-                    >
-                      <div className="flex items-center justify-between gap-2 font-semibold">
-                        <span>{item.name}</span>
-                        <span className="text-[10px] gld-cinzel uppercase tracking-wider opacity-75">
-                          {item.attendance === 'joyfully accept'
-                            ? `${item.adultsCount + item.childrenCount} Guest(s)`
-                            : 'Declined'}
-                        </span>
-                      </div>
-                      {item.attendingEvents.length > 0 && (
-                        <p className="text-[11px] opacity-75 mt-1">
-                          {item.attendingEvents.join(' · ')}
-                        </p>
-                      )}
-                      {item.notes && (
-                        <p className="text-[11px] italic opacity-80 mt-1">“{item.notes}”</p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
       )}
     </div>
   );
