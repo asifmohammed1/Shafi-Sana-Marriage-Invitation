@@ -26,7 +26,7 @@ export const WeddingTimeline: React.FC<WeddingTimelineProps> = ({
       className="flex flex-col items-center w-full max-w-[440px] mx-auto mb-12"
     >
       <h2 className="gld-script text-[40px] md:text-[46px] text-center text-[#806b43] mb-1">
-        Wedding Events
+        Events
       </h2>
       <div className="flex justify-center mb-12 w-full">
         <img
@@ -82,6 +82,11 @@ export const WeddingTimeline: React.FC<WeddingTimelineProps> = ({
                   />
                 ) : (
                   <>
+                    {item.date && (
+                      <div className="gld-cinzel text-[11px] md:text-[12px] font-bold uppercase tracking-[0.2em] text-[#806b43]/80 mb-0.5">
+                        {item.date}
+                      </div>
+                    )}
                     <div className="gld-script text-[22px] md:text-[26px] text-[#806b43] whitespace-nowrap">
                       {item.time.toLowerCase()}
                     </div>
@@ -102,6 +107,11 @@ export const WeddingTimeline: React.FC<WeddingTimelineProps> = ({
               >
                 {isEven ? (
                   <>
+                    {item.date && (
+                      <div className="gld-cinzel text-[11px] md:text-[12px] font-bold uppercase tracking-[0.2em] text-[#806b43]/80 mb-0.5">
+                        {item.date}
+                      </div>
+                    )}
                     <div className="gld-script text-[22px] md:text-[26px] text-[#806b43] whitespace-nowrap">
                       {item.time.toLowerCase()}
                     </div>

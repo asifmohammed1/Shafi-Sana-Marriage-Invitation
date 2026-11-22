@@ -7,6 +7,7 @@ export interface PreWeddingEvent {
 }
 
 export interface TimelineItem {
+  date?: string;
   time: string;
   event: string;
 }
@@ -93,7 +94,7 @@ export const INVITATION_DATA: InvitationConfig = {
   secondaryMapAddress: 'Kazipet',
   secondaryVenueCoords: '17.9758247,79.5033822',
   secondaryEventDate: '2027-01-04',
-  secondaryEventTime: 'After Maghrib',
+  secondaryEventTime: '08:00 PM',
   secondaryMapLink: 'https://maps.app.goo.gl/bS8fkLdHQDowmVVd6',
   inviteTitle: 'YOU ARE INVITED TO THE NIKKAH CEREMONY OF',
   inviteParagraph:
@@ -103,20 +104,18 @@ export const INVITATION_DATA: InvitationConfig = {
   preWeddingTitle: 'Pre-Wedding Events',
   preWeddingEvents: [
     {
-      title: 'Mehndi & Haldi',
+      title: 'Manjha & Mehendi',
       date: '2027-01-02',
-      time: '04:00 PM',
+      time: '07:00 PM',
       venue: '',
-      message: 'Traditional Mehndi and Haldi celebrations.',
+      message: 'Traditional Manjha and Mehendi celebrations.',
     },
   ],
   programTimeline: [
-    { time: '10:00 AM', event: 'Welcome' },
-    { time: '11:00 AM', event: 'Baraat' },
-    { time: '11:30 AM', event: 'Nikah' },
-    { time: '12:00 PM', event: 'Dua & Blessings' },
-    { time: '01:00 PM', event: 'Photo Shoot' },
-    { time: '03:00 PM', event: 'Rukhsati' },
+    { date: '2nd Jan', time: '07:00 PM', event: 'Manjha' },
+    { date: '2nd Jan', time: '09:00 PM', event: 'Mehendi' },
+    { date: '3rd Jan', time: '11:30 AM', event: 'Nikah' },
+    { date: '4th Jan', time: '08:00 PM', event: 'Valima' },
   ],
   dressCode:
     'Formal / Traditional attire is encouraged. Ladies are invited to wear pastels or earth tones.',
@@ -172,6 +171,18 @@ export function getCalendarParts(dateStr: string) {
 
 export function getTimelineImage(eventTitle: string): string {
   const lower = eventTitle.toLowerCase();
+  if (lower.includes('manjha') || lower.includes('haldi') || lower.includes('ubtan')) {
+    return '/images/invitation/events/manjha.png';
+  }
+  if (lower.includes('mehendi') || lower.includes('mehndi') || lower.includes('henna')) {
+    return '/images/invitation/events/mehendi.png';
+  }
+  if (lower.includes('valima') || lower.includes('walima')) {
+    return '/images/invitation/events/valima.png';
+  }
+  if (lower.includes('nikah') || lower.includes('nikkah')) {
+    return '/images/invitation/events/nikah.png';
+  }
   if (
     lower.includes('bachelor') ||
     lower.includes('party') ||
@@ -208,13 +219,9 @@ export function getTimelineImage(eventTitle: string): string {
     lower.includes('rukhsati') ||
     lower.includes('bride') ||
     lower.includes('vidai') ||
-    lower.includes('bidai') ||
-    lower.includes('valima')
+    lower.includes('bidai')
   ) {
     return '/images/invitation/events/rukhsati.png';
-  }
-  if (lower.includes('nikah') || lower.includes('nikkah')) {
-    return '/images/invitation/events/nikah.png';
   }
   if (
     lower.includes('dua') ||
