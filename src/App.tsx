@@ -16,6 +16,7 @@ import { EnvelopeUnboxing } from './components/EnvelopeUnboxing';
 import { FallingRosePetals } from './components/FallingRosePetals';
 import { HeartScratchCard } from './components/HeartScratchCard';
 import { WeddingTimeline } from './components/WeddingTimeline';
+import { InvitationCardGallery } from './components/InvitationCardGallery';
 import { RsvpSection } from './components/RsvpSection';
 
 function SectionBlock({
@@ -439,6 +440,11 @@ export default function App() {
               dividerSrc={data.assets.divider}
               roseSrc={data.assets.whiteRose}
             />
+          </SectionBlock>
+
+          {/* 7. Official Printed Invitation Cards */}
+          <SectionBlock id="invitation-cards">
+            <InvitationCardGallery dividerSrc={data.assets.divider} />
           </SectionBlock>
 
           {/* 8. Primary Venue (Nikah: Laxmi Bavani Gardens) */}
