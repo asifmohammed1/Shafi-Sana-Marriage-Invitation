@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ChevronLeft,
   ChevronRight,
-  Download,
   X,
   ZoomIn,
   ZoomOut,
@@ -13,7 +12,6 @@ interface CardItem {
   id: string;
   label: string;
   src: string;
-  downloadName: string;
   alt: string;
 }
 
@@ -22,14 +20,12 @@ const INVITATION_CARDS: CardItem[] = [
     id: 'cover',
     label: 'Front Cover & Envelope',
     src: '/images/invitation/cards/wedding-card-cover.jpg',
-    downloadName: 'Shafi-Sana-Wedding-Card-Cover.jpg',
     alt: 'Shafi and Sana Wedding Invitation Front Cover and Envelope',
   },
   {
     id: 'inside',
     label: 'Invitation Card · English & Urdu',
     src: '/images/invitation/cards/wedding-card-inside.jpg',
-    downloadName: 'Shafi-Sana-Wedding-Card-Inside.jpg',
     alt: 'Shafi and Sana Wedding Invitation Inside Spread in English and Urdu',
   },
 ];
@@ -147,18 +143,10 @@ export const InvitationCardGallery: React.FC<InvitationCardGalleryProps> = ({
               </span>
             </button>
 
-            <div className="w-full flex items-center justify-between gap-2 mt-2.5 px-1">
-              <span className="gld-cinzel text-[10.5px] uppercase tracking-[0.15em] text-[#806b43] font-semibold text-left">
+            <div className="w-full flex items-center justify-center mt-2.5 px-1">
+              <span className="gld-cinzel text-[10.5px] uppercase tracking-[0.15em] text-[#806b43] font-semibold text-center">
                 {card.label}
               </span>
-              <a
-                href={card.src}
-                download={card.downloadName}
-                className="inline-flex items-center gap-1.5 text-[#806b43]/85 hover:text-[#806b43] gld-cinzel text-[10px] uppercase tracking-[0.16em] underline underline-offset-4 transition-colors shrink-0"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Save</span>
-              </a>
             </div>
           </motion.div>
         ))}
@@ -199,14 +187,6 @@ export const InvitationCardGallery: React.FC<InvitationCardGalleryProps> = ({
                     <ZoomIn className="w-4 h-4" />
                   )}
                 </button>
-                <a
-                  href={activeCard.src}
-                  download={activeCard.downloadName}
-                  aria-label={`Download ${activeCard.label}`}
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
-                >
-                  <Download className="w-4 h-4" />
-                </a>
                 <button
                   type="button"
                   onClick={closeModal}
