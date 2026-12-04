@@ -704,6 +704,18 @@ export default function App() {
                 <p className="gld-script text-2xl sm:text-3xl text-[#806b43]/90">
                   {data.footerLoveNote}
                 </p>
+                <p className="gld-cinzel text-[10px] tracking-[0.18em] uppercase text-[#806b43]/70 mt-4 relative z-[60]">
+                  &copy; {new Date().getFullYear()}{' '}
+                  <a
+                    href="https://risingstar.gt.tc/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-[#806b43] transition-colors font-semibold"
+                  >
+                    Rising Star
+                  </a>
+                  . All Rights Reserved.
+                </p>
               </motion.div>
             </div>
 
